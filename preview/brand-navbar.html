@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; }
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 64px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.logo { display: flex; align-items: center; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.logo-w { color: #F5F0E8; }
+.logo-g { background: linear-gradient(90deg,#FF6B35,#E91E8C); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.btn-cta {
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  background: transparent; color: #C9A84C;
+  border: 1px solid #C9A84C; border-radius: 8px;
+  padding: 8px 20px; cursor: pointer;
+  box-shadow: 0 0 12px rgba(201,168,76,0.15);
+  transition: box-shadow 0.2s;
+}
+.btn-cta:hover { box-shadow: 0 0 24px rgba(201,168,76,0.35); }
+</style></head><body>
+<nav>
+  <div class="logo">
+    <span class="logo-w">intervie</span><span class="logo-g">Hire</span>
+    <svg style="margin-left:4px" width="14" height="14" viewBox="0 0 22 22" fill="none">
+      <path d="M6 16L16 6M16 6H9M16 6V13" stroke="#FF6B35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <button class="btn-cta">Book a Demo</button>
+</nav>
+</body></html>

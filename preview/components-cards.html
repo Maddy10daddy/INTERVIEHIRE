@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  padding: 20px;
+  width: 195px;
+  backdrop-filter: blur(12px);
+}
+.card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #F5F0E8; margin-bottom: 8px; letter-spacing: -0.01em; }
+.card-body  { font-size: 13px; color: #888880; line-height: 1.55; }
+.card-hover {
+  border-color: rgba(201,168,76,0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.08);
+}
+.icon { width: 32px; height: 32px; margin-bottom: 12px; }
+</style></head><body>
+<div class="row">
+  <div class="card">
+    <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#C9A84C" stroke-width="1.5">
+      <circle cx="16" cy="10" r="4"/><path d="M8 28c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+      <path d="M24 8c1.7.7 3 2.4 3 4.5 0 2.8-2.2 5-5 5" opacity=".5"/>
+    </svg>
+    <div class="card-title">Inconsistent Evaluation</div>
+    <div class="card-body">Every interviewer has a different standard. Bias creeps in.</div>
+  </div>
+
+  <div class="card card-hover">
+    <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#C9A84C" stroke-width="1.5">
+      <rect x="4" y="8" width="24" height="16" rx="3"/>
+      <path d="M4 13h24M10 8V6M22 8V6"/>
+    </svg>
+    <div class="card-title">Crushing Hidden Costs</div>
+    <div class="card-body">$10K–$30K per hire. Six-figure salaries on interview duty.</div>
+  </div>
+
+  <div class="card">
+    <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#C9A84C" stroke-width="1.5">
+      <circle cx="16" cy="16" r="11"/><path d="M16 9v7l4 4"/>
+    </svg>
+    <div class="card-title">Dangerously Slow</div>
+    <div class="card-body">20+ interviews over 40–60 days still fail to predict performance.</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch { display: flex; flex-direction: column; gap: 6px; }
+.chip { width: 100px; height: 64px; border-radius: 8px; }
+.name { font-size: 11px; color: #888880; }
+.hex  { font-size: 12px; font-weight: 500; color: #F5F0E8; }
+.section-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9A84C; margin-bottom: 12px; margin-top: 16px; }
+</style></head><body>
+<div class="section-label">Base</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#0A0A0A;border:1px solid #222"></div><div class="name">bg</div><div class="hex">#0A0A0A</div></div>
+  <div class="swatch"><div class="chip" style="background:#111111"></div><div class="name">surface</div><div class="hex">#111111</div></div>
+  <div class="swatch"><div class="chip" style="background:#161616"></div><div class="name">surface-2</div><div class="hex">#161616</div></div>
+  <div class="swatch"><div class="chip" style="background:#0F0D07"></div><div class="name">bg-gold-tint</div><div class="hex">#0F0D07</div></div>
+</div>
+
+<div class="section-label">Gold</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#C9A84C"></div><div class="name">gold-primary</div><div class="hex">#C9A84C</div></div>
+  <div class="swatch"><div class="chip" style="background:#E8C97A"></div><div class="name">gold-light</div><div class="hex">#E8C97A</div></div>
+  <div class="swatch"><div class="chip" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3)"></div><div class="name">gold-dim</div><div class="hex">15% gold</div></div>
+</div>
+
+<div class="section-label">Accents</div>
+<div class="row">
+  <div class="swatch"><div class="chip" style="background:#FF6B35"></div><div class="name">orange</div><div class="hex">#FF6B35</div></div>
+  <div class="swatch"><div class="chip" style="background:#E91E8C"></div><div class="name">pink</div><div class="hex">#E91E8C</div></div>
+  <div class="swatch"><div class="chip" style="background:linear-gradient(90deg,#FF6B35,#E91E8C)"></div><div class="name">gradient-brand</div><div class="hex">→ #E91E8C</div></div>
+</div>
+</body></html>

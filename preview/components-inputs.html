@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+.label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9A84C; margin-bottom: 10px; }
+.divider { height: 1px; background: rgba(201,168,76,0.1); margin: 16px 0; }
+.input-row { display: flex; gap: 8px; align-items: center; }
+input {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: #F5F0E8;
+  outline: none;
+  width: 220px;
+}
+input::placeholder { color: #555550; }
+input:focus { border-color: rgba(201,168,76,0.5); box-shadow: 0 0 0 3px rgba(201,168,76,0.08); }
+.pill-input {
+  border-radius: 9999px;
+  width: 200px;
+}
+.btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; background: linear-gradient(90deg,#FF6B35,#E91E8C); color: #fff; border: none; border-radius: 8px; padding: 10px 20px; cursor: pointer; }
+.btn-pill { border-radius: 9999px; }
+</style></head><body>
+
+<div class="label">Text Input — Default</div>
+<input type="text" placeholder="your@email.com">
+
+<div class="divider"></div>
+<div class="label">Input + CTA (Waitlist)</div>
+<div class="input-row">
+  <input class="pill-input" type="email" placeholder="Enter your work email">
+  <button class="btn btn-pill">Join Waitlist</button>
+</div>
+
+<div class="divider"></div>
+<div class="label">Input — Focus State</div>
+<input type="text" value="your@email.com" style="border-color:rgba(201,168,76,0.5);box-shadow:0 0 0 3px rgba(201,168,76,0.08)">
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Outfit:wght@400;500;700&family=Clash+Display:wght@700&family=Cabinet+Grotesk:wght@700;800&family=Urbanist:wght@400;700;800&family=Raleway:wght@400;800&family=Manrope:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&family=Oxanium:wght@400;700;800&family=Exo+2:wght@400;700;800&family=Chakra+Petch:wght@400;700&family=Bebas+Neue&family=Barlow:wght@400;700;800&family=Mulish:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; color: #F5F0E8; padding: 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2px; }
+.card {
+  background: #0F0F0F;
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 28px 28px 22px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.card:hover { border-color: rgba(201,168,76,0.4); background: #131313; }
+.card.selected { border-color: #C9A84C; background: rgba(201,168,76,0.04); }
+.card.selected .check { opacity: 1; }
+.check {
+  position: absolute; top: 14px; right: 14px;
+  width: 20px; height: 20px; background: #C9A84C; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.2s;
+}
+.check svg { width: 10px; height: 10px; }
+.pair-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #C9A84C; margin-bottom: 16px;
+}
+.headline { letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 10px; font-size: 32px; font-weight: 700; }
+.subline { font-size: 14px; line-height: 1.6; color: #888880; margin-bottom: 14px; }
+.meta { font-size: 11px; color: #444; letter-spacing: 0.06em; }
+.divider { height: 1px; background: rgba(201,168,76,0.08); margin: 2px 0; }
+
+/* Logo preview */
+.logo-row { display: flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+.logo-w { color: #F5F0E8; }
+.logo-g { background: linear-gradient(90deg,#FF6B35,#E91E8C); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+
+.page-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #C9A84C; margin-bottom: 24px;
+}
+.footer-note {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px; color: #555550; margin-top: 24px; text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">Font Pairings — Click to select</div>
+
+<div class="grid" id="grid"></div>
+<div class="footer-note" id="note">No selection yet</div>
+
+<script>
+const pairs = [
+  {
+    id: 'space-outfit',
+    label: 'Current: Space Grotesk + Outfit',
+    display: 'Space Grotesk',
+    body: 'Outfit',
+    displayCss: "'Space Grotesk', sans-serif",
+    bodyCss: "'Outfit', sans-serif",
+    tag: 'Geometric · Technical',
+  },
+  {
+    id: 'urbanist',
+    label: 'Urbanist + Urbanist',
+    display: 'Urbanist',
+    body: 'Urbanist',
+    displayCss: "'Urbanist', sans-serif",
+    bodyCss: "'Urbanist', sans-serif",
+    tag: 'Minimal · Elegant',
+  },
+  {
+    id: 'manrope',
+    label: 'Manrope + Manrope',
+    display: 'Manrope',
+    body: 'Manrope',
+    displayCss: "'Manrope', sans-serif",
+    bodyCss: "'Manrope', sans-serif",
+    tag: 'Clean · Professional',
+  },
+  {
+    id: 'jakarta',
+    label: 'Plus Jakarta Sans',
+    display: 'Plus Jakarta Sans',
+    body: 'Plus Jakarta Sans',
+    displayCss: "'Plus Jakarta Sans', sans-serif",
+    bodyCss: "'Plus Jakarta Sans', sans-serif",
+    tag: 'Friendly · Modern',
+  },
+  {
+    id: 'raleway-outfit',
+    label: 'Raleway + Outfit',
+    display: 'Raleway',
+    body: 'Outfit',
+    displayCss: "'Raleway', sans-serif",
+    bodyCss: "'Outfit', sans-serif",
+    tag: 'Editorial · Refined',
+  },
+  {
+    id: 'oxanium',
+    label: 'Oxanium + Outfit',
+    display: 'Oxanium',
+    body: 'Outfit',
+    displayCss: "'Oxanium', sans-serif",
+    bodyCss: "'Outfit', sans-serif",
+    tag: 'Futuristic · Techy',
+  },
+  {
+    id: 'chakra',
+    label: 'Chakra Petch + Outfit',
+    display: 'Chakra Petch',
+    body: 'Outfit',
+    displayCss: "'Chakra Petch', sans-serif",
+    bodyCss: "'Outfit', sans-serif",
+    tag: 'Bold · Tech · Angular',
+  },
+  {
+    id: 'barlow',
+    label: 'Barlow + Manrope',
+    display: 'Barlow',
+    body: 'Manrope',
+    displayCss: "'Barlow', sans-serif",
+    bodyCss: "'Manrope', sans-serif",
+    tag: 'Condensed · Confident',
+  },
+  {
+    id: 'exo',
+    label: 'Exo 2 + Outfit',
+    display: 'Exo 2',
+    body: 'Outfit',
+    displayCss: "'Exo 2', sans-serif",
+    bodyCss: "'Outfit', sans-serif",
+    tag: 'Sci-fi · Structured',
+  },
+  {
+    id: 'bebas-manrope',
+    label: 'Bebas Neue + Manrope',
+    display: 'Bebas Neue',
+    body: 'Manrope',
+    displayCss: "'Bebas Neue', sans-serif",
+    bodyCss: "'Manrope', sans-serif",
+    tag: 'High Impact · Display',
+  },
+];
+
+const grid = document.getElementById('grid');
+const note = document.getElementById('note');
+let selected = null;
+
+pairs.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="check">
+      <svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="pair-label">${p.label}</div>
+    <div class="logo-row" style="font-family:${p.displayCss}">
+      <span class="logo-w">intervie</span><span class="logo-g">Hire</span>
+      <svg width="13" height="13" viewBox="0 0 22 22" fill="none" style="margin-left:3px">
+        <path d="M6 16L16 6M16 6H9M16 6V13" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="headline" style="font-family:${p.displayCss}">Hiring is broken.<br>We fixed it.</div>
+    <div class="subline" style="font-family:${p.bodyCss}">intervieHire replaces scattered tools and biased panels with one complete hiring layer.</div>
+    <div class="meta" style="font-family:${p.bodyCss}">${p.tag} &nbsp;·&nbsp; Display: ${p.display} &nbsp;·&nbsp; Body: ${p.body}</div>
+  `;
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selected = p;
+    note.textContent = `Selected: ${p.label} — tell the AI to apply this pairing`;
+    note.style.color = '#C9A84C';
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

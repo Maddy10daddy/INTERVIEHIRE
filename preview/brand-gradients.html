@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip { width: 130px; height: 52px; border-radius: 8px; display: flex; align-items: flex-end; padding: 6px 8px; }
+.chip-label { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7); }
+.label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9A84C; margin-bottom: 8px; }
+.gradient-text-demo { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; background: linear-gradient(90deg,#FF6B35,#E91E8C); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em; }
+.gold-text-demo { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; background: linear-gradient(135deg,#C9A84C,#E8C97A,#C9A84C); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em; }
+</style></head><body>
+<div class="label">Brand Gradients</div>
+<div class="row">
+  <div class="chip" style="background:linear-gradient(90deg,#FF6B35,#E91E8C)"><span class="chip-label">brand 90°</span></div>
+  <div class="chip" style="background:linear-gradient(135deg,#C9A84C,#E8C97A,#C9A84C)"><span class="chip-label">gold shimmer</span></div>
+  <div class="chip" style="background:linear-gradient(180deg,#0A0A0A,#111111)"><span class="chip-label">dark bg</span></div>
+  <div class="chip" style="background:radial-gradient(ellipse at center,rgba(201,168,76,0.15) 0%,transparent 70%);border:1px solid rgba(201,168,76,0.15)"><span class="chip-label" style="color:rgba(201,168,76,0.7)">glow radial</span></div>
+</div>
+
+<div class="label">Gradient Text</div>
+<div class="gradient-text-demo">Hire</div>
+<div class="gold-text-demo">50%+</div>
+</body></html>

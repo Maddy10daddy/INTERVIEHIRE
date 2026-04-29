@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'Syne', sans-serif; padding: 24px 20px; }
+.logo { display: inline-flex; align-items: center; gap: 4px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.logo-white { color: #F5F0E8; }
+.logo-gradient { background: linear-gradient(90deg,#FF6B35,#E91E8C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.logo-arrow { margin-left: 3px; }
+.divider { height: 1px; background: rgba(201,168,76,0.12); margin: 16px 0; }
+.label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9A84C; font-family: 'DM Sans', sans-serif; margin-bottom: 10px; }
+.logo-sm { font-size: 16px; }
+.logo-lg { font-size: 38px; }
+.img-logo { height: 36px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
+</head><body>
+
+<div class="label">Wordmark — Large</div>
+<div class="logo logo-lg">
+  <span class="logo-white">intervie</span><span class="logo-gradient">Hire</span>
+  <svg class="logo-arrow" width="22" height="22" viewBox="0 0 22 22" fill="none">
+    <path d="M6 16L16 6M16 6H9M16 6V13" stroke="#FF6B35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<div class="divider"></div>
+<div class="label">Wordmark — Default</div>
+<div class="logo">
+  <span class="logo-white">intervie</span><span class="logo-gradient">Hire</span>
+  <svg class="logo-arrow" width="16" height="16" viewBox="0 0 22 22" fill="none">
+    <path d="M6 16L16 6M16 6H9M16 6V13" stroke="#FF6B35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<div class="divider"></div>
+<div class="label">PNG Logo Asset</div>
+<img class="img-logo" src="../assets/Logo.png" alt="intervieHire logo">
+
+<div class="divider"></div>
+<div class="label">Tagline</div>
+<div style="font-size:13px;color:#888880;font-family:'DM Sans',sans-serif;letter-spacing:0.02em">Autonomous Interviews. Human Results.</div>
+</body></html>

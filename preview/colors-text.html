@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+.row { display: flex; flex-direction: column; gap: 10px; }
+.item { display: flex; align-items: center; gap: 16px; }
+.chip { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; }
+.meta { display: flex; flex-direction: column; gap: 2px; }
+.sample { font-size: 18px; font-weight: 500; }
+.token { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #555550; }
+.divider { width: 100%; height: 1px; background: rgba(201,168,76,0.1); margin: 6px 0; }
+</style></head><body>
+<div class="row">
+  <div class="item">
+    <div class="chip" style="background:#F5F0E8"></div>
+    <div class="meta">
+      <div class="sample" style="color:#F5F0E8">Aa — Text Primary</div>
+      <div class="token">text-primary · #F5F0E8</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="item">
+    <div class="chip" style="background:#888880"></div>
+    <div class="meta">
+      <div class="sample" style="color:#888880">Aa — Text Muted</div>
+      <div class="token">text-muted · #888880</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="item">
+    <div class="chip" style="background:#555550"></div>
+    <div class="meta">
+      <div class="sample" style="color:#555550">Aa — Text Faint</div>
+      <div class="token">text-faint · #555550</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="item">
+    <div class="chip" style="background:#C9A84C"></div>
+    <div class="meta">
+      <div class="sample" style="color:#C9A84C">Aa — Gold Accent</div>
+      <div class="token">gold · #C9A84C · labels, eyebrows, links</div>
+    </div>
+  </div>
+</div>
+</body></html>
